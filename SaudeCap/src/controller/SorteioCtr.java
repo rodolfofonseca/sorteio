@@ -4,6 +4,8 @@ import javax.swing.JButton;
 import javax.swing.ImageIcon;
 import view.JIFCadastroNumeros;
 import model.Sorteio;
+import DAO.SorteioDao;
+import util.Alertas;
 /**
  *
  * @author RodolfoFonseca
@@ -11,10 +13,12 @@ import model.Sorteio;
 public class SorteioCtr {
     private Sorteio model;
     private boolean[] numerosSelecionados;
+    private SorteioDao dao;
 
     public SorteioCtr() {
         this.numerosSelecionados = new boolean[61];
         this.model = new Sorteio();
+        this.dao = new SorteioDao();
     }
 
     /**
@@ -109,6 +113,10 @@ public class SorteioCtr {
         formulario.btn_58.setIcon(new ImageIcon(getClass().getResource("/imagens/numeros_sorteio/azul/" + numero++ + ".png")));
         formulario.btn_59.setIcon(new ImageIcon(getClass().getResource("/imagens/numeros_sorteio/azul/" + numero++ + ".png")));
         formulario.btn_60.setIcon(new ImageIcon(getClass().getResource("/imagens/numeros_sorteio/azul/" + numero++ + ".png")));
+        
+        for(int contador = 0; contador <= 60; contador++){
+            numerosSelecionados[contador] = false;
+        }
     }
     
     /**
@@ -117,7 +125,15 @@ public class SorteioCtr {
     public void cadastrar(JIFCadastroNumeros formulario){
         this.model.setEdicao(Integer.parseInt(formulario.tbxEdicao.getText().trim()));
         this.model.setNumeroSorteio(String.valueOf(formulario.cbxNumeroSorteio.getSelectedItem()));
+        this.model.setNumerosSelecionados(this.numerosSelecionados);
         
-        System.out.println(this.model.getNumeroSorteio());
+        boolean retorno = this.dao.salvarDados(this.model);
+        
+        if(retorno == true){
+            Alertas.sucesso("Sorteio salvo com sucesso!");
+            this.colocarFotoFormulario(formulario);
+        }else{
+            Alertas.erro("Erro ao salvar o sorteio!");
+        }
     }
 }

@@ -33,6 +33,7 @@ public class Dashboard extends javax.swing.JFrame {
         jMenu1 = new javax.swing.JMenu();
         jMenuItem2 = new javax.swing.JMenuItem();
         jMenu2 = new javax.swing.JMenu();
+        jMenuItem3 = new javax.swing.JMenuItem();
 
         jMenuItem1.setText("jMenuItem1");
 
@@ -58,6 +59,11 @@ public class Dashboard extends javax.swing.JFrame {
         jMenuBar1.add(jMenu1);
 
         jMenu2.setText("visualizar números");
+
+        jMenuItem3.setText("Rankin");
+        jMenuItem3.addActionListener(this::jMenuItem3ActionPerformed);
+        jMenu2.add(jMenuItem3);
+
         jMenuBar1.add(jMenu2);
 
         setJMenuBar(jMenuBar1);
@@ -79,6 +85,10 @@ public class Dashboard extends javax.swing.JFrame {
     private void jMenuItem2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem2ActionPerformed
         abrirFormularioSorteio();
     }//GEN-LAST:event_jMenuItem2ActionPerformed
+
+    private void jMenuItem3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem3ActionPerformed
+        abrirRankingNumeros();
+    }//GEN-LAST:event_jMenuItem3ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -112,12 +122,27 @@ public class Dashboard extends javax.swing.JFrame {
     private javax.swing.JMenuBar jMenuBar1;
     private javax.swing.JMenuItem jMenuItem1;
     private javax.swing.JMenuItem jMenuItem2;
+    private javax.swing.JMenuItem jMenuItem3;
     // End of variables declaration//GEN-END:variables
     /**
      * Função responsável por abrir o formulário de cadastro de sorteio
      */
     private void abrirFormularioSorteio() {
         JIFCadastroNumeros formulario = new JIFCadastroNumeros();
+        desktop.add(formulario);
+
+        int x = (desktop.getWidth() - formulario.getWidth()) / 2;
+        int y = (desktop.getHeight() - formulario.getHeight()) / 2;
+
+        formulario.setLocation(x, y);
+        formulario.setVisible(true);
+    }
+
+    /**
+     * Função responsável por abrir o formulário de ranking dos números
+     */
+    private void abrirRankingNumeros() {
+        JIFRankingNumeros formulario = new JIFRankingNumeros();
         desktop.add(formulario);
 
         int x = (desktop.getWidth() - formulario.getWidth()) / 2;

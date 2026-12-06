@@ -2,6 +2,11 @@ package DAO;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+import model.EstatisticaNumero;
 import model.Sorteio;
 import util.Conexao;
 
@@ -34,5 +39,38 @@ public class SorteioDao {
             ex.printStackTrace();
             return false;
         }
+    }
+    
+    public List<EstatisticaNumero> buscarEstatisticasDoBanco() {
+        List<EstatisticaNumero> lista = new ArrayList<>();
+
+        String sql = "WITH total AS (SELECT COUNT(*) AS qtd_sorteios FROM sorteio) \"\n"
+                + "        + \"SELECT t.numero, \"\n"
+                + "        + \"COUNT(*) FILTER (WHERE t.sorteado) AS total_sorteado, \"\n"
+                + "        + \"(SELECT qtd_sorteios FROM total) AS total_jogos, \"\n"
+                + "        + \"COALESCE(ROUND((COUNT(*) FILTER (WHERE t.sorteado) * 100.0) / NULLIF((SELECT qtd_sorteios FROM total), 0), 2), 0) AS percentual "
+                + "FROM sorteio, "
+                + "LATERAL UNNEST("
+                + "ARRAY[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60], "
+                + "ARRAY[numero_1,numero_2,numero_3,numero_4,numero_5,numero_6,numero_7,numero_8,numero_9,numero_10,numero_11,numero_12,numero_13,numero_14,numero_15,numero_16,numero_17,numero_18,numero_19,numero_20,numero_21,numero_22,numero_23,numero_24,numero_25,numero_26,numero_27,numero_28,numero_29,numero_30,numero_31,numero_32,numero_33,numero_34,numero_35,numero_36,numero_37,numero_38,numero_39,numero_40,numero_41,numero_42,numero_43,numero_44,numero_45,numero_46,numero_47,numero_48,numero_49,numero_50,numero_51,numero_52,numero_53,numero_54,numero_55,numero_56,numero_57,numero_58,numero_59,numero_60]"
+                + ") AS t(numero, sorteado) "
+                + "GROUP BY t.numero "
+                + "ORDER BY total_sorteado DESC, t.numero ASC";
+
+        try (Connection conn = Conexao.conectar(); PreparedStatement stmt = conn.prepareStatement(sql); ResultSet rs = stmt.executeQuery()) {
+
+            while (rs.next()) {
+                lista.add(new EstatisticaNumero(
+                        rs.getInt("numero"),
+                        rs.getInt("total_sorteado"),
+                        rs.getInt("total_jogos"),
+                        rs.getDouble("percentual")
+                ));
+            }
+        } catch (SQLException e) {
+            System.err.println("Erro SQL: " + e.getMessage());
+        }
+
+        return lista;
     }
 }
