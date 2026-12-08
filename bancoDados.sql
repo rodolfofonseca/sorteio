@@ -68,3 +68,12 @@ create table sistema(
     codigo_sistema serial not null primary key,
     edicao int
 );
+
+--versao 0.1
+
+alter table sorteio add column data_cadastro timestamp default now();
+alter table sorteio add column data_sorteio timestamp;
+
+
+--versao 0.2
+alter table sorteio add column quantidade_numeros_sorteados int;

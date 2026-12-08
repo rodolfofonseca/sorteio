@@ -39,10 +39,10 @@ public class JIFRankingNumeros extends JInternalFrame {
     }
 
     private void initComponents() {
-        setSize(820, 510);
+        setSize(1250, 680);
         setLayout(new BorderLayout(10, 10));
 
-        painelNumeros = new JPanel(new GridLayout(6, 10, 8, 8));
+        painelNumeros = new JPanel(new GridLayout(6, 10, 5, 5));
         painelNumeros.setBorder(BorderFactory.createTitledBorder(
                 BorderFactory.createEtchedBorder(),
                 "Números",
@@ -64,7 +64,7 @@ public class JIFRankingNumeros extends JInternalFrame {
         btnImprimir = new JButton("Imprimir Relatório");
         btnImprimir.addActionListener(e -> {
             if (ultimaLista != null && !ultimaLista.isEmpty()) {
-                RelatorioRankingImpressao.gerarEImprimir(ultimaLista);
+                RelatorioRankingImpressao.gerarESalvarPdf(ultimaLista);
             } else {
                 JOptionPane.showMessageDialog(this, "Aguarde o carregamento dos dados para imprimir.");
             }
@@ -88,23 +88,20 @@ public class JIFRankingNumeros extends JInternalFrame {
     private void iniciarThreadAtualizacao() {
         scheduler = Executors.newSingleThreadScheduledExecutor();
 
-        // Executa imediatamente (delay 0) e repete a cada 10 segundos
         scheduler.scheduleAtFixedRate(() -> {
             try {
-                System.out.println("Buscando ranking no banco... " + LocalTime.now());
                 List<EstatisticaNumero> lista = buscarEstatisticasDoBanco();
 
-                // Atualiza a interface gráfica com segurança na Thread do Swing
                 SwingUtilities.invokeLater(() -> {
                     renderizarBotoes(lista);
                     String hora = LocalTime.now().format(DateTimeFormatter.ofPattern("HH:mm:ss"));
-                    lblStatus.setText("Última atualização: " + hora + " (atualiza a cada 10s)");
+                    lblStatus.setText("Última atualização: " + hora + " (atualiza a cada 1 min)");
                 });
 
             } catch (Exception ex) {
                 ex.printStackTrace();
             }
-        }, 0, 10, TimeUnit.SECONDS);
+        }, 0, 60, TimeUnit.SECONDS);
     }
 
     public void pararThread() {
@@ -114,25 +111,16 @@ public class JIFRankingNumeros extends JInternalFrame {
         }
     }
 
-    private void iniciarAtualizacaoAutomatica() {
-        System.out.println("ATUALIZOU");
-        timerAtualizacao = new Timer(10000, e -> atualizarEmSegundoPlano());
-        timerAtualizacao.start();
-    }
-
     public void atualizarEmSegundoPlano() {
-        // SwingWorker executa o SELECT fora da thread visual (não trava o sistema)
         SwingWorker<List<EstatisticaNumero>, Void> worker = new SwingWorker<List<EstatisticaNumero>, Void>() {
 
             @Override
             protected List<EstatisticaNumero> doInBackground() throws Exception {
-                // Roda em background: busca no banco sem travar a tela
                 return buscarEstatisticasDoBanco();
             }
 
             @Override
             protected void done() {
-                // Roda de volta na thread do Swing assim que o banco responder
                 try {
                     List<EstatisticaNumero> lista = get();
                     renderizarBotoes(lista);
@@ -180,23 +168,37 @@ public class JIFRankingNumeros extends JInternalFrame {
         }
 
         JButton btn = new JButton();
-        btn.setPreferredSize(new Dimension(65, 60));
+        btn.setPreferredSize(new Dimension(164, 110));
         btn.setFocusPainted(false);
         btn.setBackground(corFundo);
         btn.setOpaque(true);
+        btn.setMargin(new Insets(2, 2, 2, 2));
+
+        String textoHtml = String.format(
+                java.util.Locale.US,
+                "<html><center>%.1f%%<br>%d/%d</center></html>",
+                pct, item.getQuantidade(), item.getTotalJogos()
+        );
+
+        btn.setFont(new Font("Tahoma", Font.BOLD, 11));
+        btn.setForeground(new Color(33, 33, 33));
+        btn.setHorizontalTextPosition(SwingConstants.CENTER);
+        btn.setVerticalTextPosition(SwingConstants.BOTTOM);
+        btn.setIconTextGap(2);
 
         String caminhoIcone = "/imagens/numeros_sorteio/" + pastaCor + "/" + numero + ".png";
         java.net.URL url = getClass().getResource(caminhoIcone);
+
         if (url != null) {
             btn.setIcon(new ImageIcon(url));
+            btn.setText(textoHtml);
         } else {
-            btn.setText(String.valueOf(numero));
+            btn.setText(String.format(
+                    java.util.Locale.US,
+                    "<html><center><b>%d</b><br>%.1f%%<br>%d/%d</center></html>",
+                    numero, pct, item.getQuantidade(), item.getTotalJogos()
+            ));
         }
-
-        btn.setToolTipText(String.format(
-                "Número %d: saiu %d vez(es) (%.2f%%)",
-                numero, item.getQuantidade(), pct
-        ));
 
         return btn;
     }

@@ -2,6 +2,9 @@ package view;
 
 /**
  * Formulário principal da aplicação
+ * DESENVOLVER SISTEMA DE ALTERAR SORTEIO, PARA O CASO DE CADASTRAR ERRO
+ * ADICIONAR VARIÁVEL QUE CONTA A QUANTIDADE DE DEZENAS QUE FORAM SORTEADAS
+ * CRIAR SISTEMA QUE SALVA A ORDEM DO SORTEIO
  *
  * @author RodolfoFonseca
  */
@@ -29,15 +32,19 @@ public class Dashboard extends javax.swing.JFrame {
 
         jMenuItem1 = new javax.swing.JMenuItem();
         desktop = new javax.swing.JDesktopPane();
+        jToolBar1 = new javax.swing.JToolBar();
+        jLabel1 = new javax.swing.JLabel();
         jMenuBar1 = new javax.swing.JMenuBar();
         jMenu1 = new javax.swing.JMenu();
         jMenuItem2 = new javax.swing.JMenuItem();
         jMenu2 = new javax.swing.JMenu();
         jMenuItem3 = new javax.swing.JMenuItem();
+        JMIVisualizarSorteios = new javax.swing.JMenuItem();
 
         jMenuItem1.setText("jMenuItem1");
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setTitle("Sistema Gerenciados de Sorteios");
 
         javax.swing.GroupLayout desktopLayout = new javax.swing.GroupLayout(desktop);
         desktop.setLayout(desktopLayout);
@@ -47,8 +54,13 @@ public class Dashboard extends javax.swing.JFrame {
         );
         desktopLayout.setVerticalGroup(
             desktopLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 561, Short.MAX_VALUE)
+            .addGap(0, 646, Short.MAX_VALUE)
         );
+
+        jToolBar1.setRollover(true);
+
+        jLabel1.setText("Versão do Sistema: alfa 0.2");
+        jToolBar1.add(jLabel1);
 
         jMenu1.setText("cadastro sorteios");
 
@@ -64,6 +76,10 @@ public class Dashboard extends javax.swing.JFrame {
         jMenuItem3.addActionListener(this::jMenuItem3ActionPerformed);
         jMenu2.add(jMenuItem3);
 
+        JMIVisualizarSorteios.setText("Visualizar Sorteios");
+        JMIVisualizarSorteios.addActionListener(this::JMIVisualizarSorteiosActionPerformed);
+        jMenu2.add(JMIVisualizarSorteios);
+
         jMenuBar1.add(jMenu2);
 
         setJMenuBar(jMenuBar1);
@@ -73,10 +89,14 @@ public class Dashboard extends javax.swing.JFrame {
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(desktop)
+            .addComponent(jToolBar1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(desktop)
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(desktop)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jToolBar1, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
         pack();
@@ -89,6 +109,10 @@ public class Dashboard extends javax.swing.JFrame {
     private void jMenuItem3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem3ActionPerformed
         abrirRankingNumeros();
     }//GEN-LAST:event_jMenuItem3ActionPerformed
+
+    private void JMIVisualizarSorteiosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_JMIVisualizarSorteiosActionPerformed
+        VisualizaSorteios();
+    }//GEN-LAST:event_JMIVisualizarSorteiosActionPerformed
 
     /**
      * @param args the command line arguments
@@ -116,13 +140,16 @@ public class Dashboard extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    public javax.swing.JMenuItem JMIVisualizarSorteios;
     public javax.swing.JDesktopPane desktop;
+    private javax.swing.JLabel jLabel1;
     private javax.swing.JMenu jMenu1;
     private javax.swing.JMenu jMenu2;
     private javax.swing.JMenuBar jMenuBar1;
     private javax.swing.JMenuItem jMenuItem1;
     private javax.swing.JMenuItem jMenuItem2;
     private javax.swing.JMenuItem jMenuItem3;
+    private javax.swing.JToolBar jToolBar1;
     // End of variables declaration//GEN-END:variables
     /**
      * Função responsável por abrir o formulário de cadastro de sorteio
@@ -145,6 +172,19 @@ public class Dashboard extends javax.swing.JFrame {
         JIFRankingNumeros formulario = new JIFRankingNumeros();
         desktop.add(formulario);
 
+        int x = (desktop.getWidth() - formulario.getWidth()) / 2;
+        int y = (desktop.getHeight() - formulario.getHeight()) / 2;
+
+        formulario.setLocation(x, y);
+        formulario.setVisible(true);
+    }
+    
+    /**
+     * Função responsável por visualizar os sorteios
+     */
+    private void VisualizaSorteios(){
+        JIFPesquisaSorteio formulario = new JIFPesquisaSorteio();
+        desktop.add(formulario);
         int x = (desktop.getWidth() - formulario.getWidth()) / 2;
         int y = (desktop.getHeight() - formulario.getHeight()) / 2;
 

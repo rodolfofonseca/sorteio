@@ -1,5 +1,5 @@
 package model;
-
+import java.sql.Timestamp;
 /**
  * Classe que contém todas as variáveis do sorteio
  * @author RodolfoFonseca
@@ -7,7 +7,10 @@ package model;
 public class Sorteio {
     private int codigoSorteio;
     private int edicao;
+    private int quantidadeNumeroSorteado;
     private String numeroSorteio;
+    private Timestamp dataSorteio;
+    private Timestamp dataCadastro;
     private boolean numero1;
     private boolean numero2;
     private boolean numero3;
@@ -964,5 +967,58 @@ public class Sorteio {
      */
     public void setNumerosSelecionados(boolean[] numerosSelecionados) {
         this.numerosSelecionados = numerosSelecionados;
+    }
+
+    /**
+     * @return the dataSorteio
+     */
+    public Timestamp getDataSorteio() {
+        return dataSorteio;
+    }
+
+    /**
+     * @param dataSorteio the dataSorteio to set
+     */
+    public void setDataSorteio(Timestamp dataSorteio) {
+        this.dataSorteio = dataSorteio;
+    }
+
+    /**
+     * @return the dataCadastro
+     */
+    public Timestamp getDataCadastro() {
+        return dataCadastro;
+    }
+
+    /**
+     * @param dataCadastro the dataCadastro to set
+     */
+    public void setDataCadastro(Timestamp dataCadastro) {
+        this.dataCadastro = dataCadastro;
+    }
+    
+     public boolean isNumeroMarcado(int numero) {
+        return numerosSelecionados[numero];
+    }
+
+    public void setNumeroMarcado(int numero, boolean marcado) {
+        this.numerosSelecionados[numero] = marcado;
+    }
+
+    public boolean[] getNumeros() { return numerosSelecionados; }
+    public void setNumeros(boolean[] numeros) { this.numerosSelecionados = numeros; }
+
+    /**
+     * @return the quantidadeNumeroSorteado
+     */
+    public int getQuantidadeNumeroSorteado() {
+        return quantidadeNumeroSorteado;
+    }
+
+    /**
+     * @param quantidadeNumeroSorteado the quantidadeNumeroSorteado to set
+     */
+    public void setQuantidadeNumeroSorteado(int quantidadeNumeroSorteado) {
+        this.quantidadeNumeroSorteado = quantidadeNumeroSorteado;
     }
 }

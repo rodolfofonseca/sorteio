@@ -1,11 +1,16 @@
 package view;
+
 import controller.SorteioCtr;
+
 /**
  * Responsálvel por cadastrar novos sorteios no sistema
+ *
  * @author RodolfoFonseca
  */
 public class JIFCadastroNumeros extends javax.swing.JInternalFrame {
+
     private SorteioCtr controller;
+
     /**
      * Creates new form JIFCadastroNumeros
      */
@@ -92,6 +97,21 @@ public class JIFCadastroNumeros extends javax.swing.JInternalFrame {
         tbxEdicao = new javax.swing.JFormattedTextField();
         jLabel2 = new javax.swing.JLabel();
         cbxNumeroSorteio = new javax.swing.JComboBox<>();
+        jLabel3 = new javax.swing.JLabel();
+        tbxDataSorteio = new javax.swing.JFormattedTextField();
+        jPanel4 = new javax.swing.JPanel();
+        btnQuantidadeDezenasSorteadas = new javax.swing.JButton();
+        jPanel5 = new javax.swing.JPanel();
+        btnDezenaSorteada2 = new javax.swing.JButton();
+        btnDezenaSorteada1 = new javax.swing.JButton();
+        btnDezenaSorteada3 = new javax.swing.JButton();
+        btnDezenaSorteada4 = new javax.swing.JButton();
+        btnDezenaSorteada5 = new javax.swing.JButton();
+        btnDezenaSorteada6 = new javax.swing.JButton();
+        btnDezenaSorteada7 = new javax.swing.JButton();
+        btnDezenaSorteada9 = new javax.swing.JButton();
+        btnDezenaSorteada8 = new javax.swing.JButton();
+        btnDezenaSorteada10 = new javax.swing.JButton();
 
         setClosable(true);
         setIconifiable(true);
@@ -521,6 +541,10 @@ public class JIFCadastroNumeros extends javax.swing.JInternalFrame {
 
         cbxNumeroSorteio.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "1 º SORTEIO", "2 º SORTEIO", "3 º SORTEIO", "4 º SORTEIO" }));
 
+        jLabel3.setText("Data Sorteio");
+
+        tbxDataSorteio.setFormatterFactory(new javax.swing.text.DefaultFormatterFactory(new javax.swing.text.DateFormatter(new java.text.SimpleDateFormat("dd/MM/yyyy"))));
+
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
         jPanel3Layout.setHorizontalGroup(
@@ -534,7 +558,11 @@ public class JIFCadastroNumeros extends javax.swing.JInternalFrame {
                 .addComponent(jLabel2)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(cbxNumeroSorteio, javax.swing.GroupLayout.PREFERRED_SIZE, 164, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel3)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(tbxDataSorteio, javax.swing.GroupLayout.PREFERRED_SIZE, 172, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(198, Short.MAX_VALUE))
         );
         jPanel3Layout.setVerticalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -542,7 +570,125 @@ public class JIFCadastroNumeros extends javax.swing.JInternalFrame {
                 .addComponent(jLabel1)
                 .addComponent(tbxEdicao, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addComponent(jLabel2)
-                .addComponent(cbxNumeroSorteio, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addComponent(cbxNumeroSorteio, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(jLabel3)
+                .addComponent(tbxDataSorteio, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+        );
+
+        jPanel4.setBorder(javax.swing.BorderFactory.createTitledBorder("Quantidade Dezenas Sorteadas"));
+
+        btnQuantidadeDezenasSorteadas.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagens/question.png"))); // NOI18N
+        btnQuantidadeDezenasSorteadas.setMaximumSize(new java.awt.Dimension(56, 56));
+        btnQuantidadeDezenasSorteadas.setMinimumSize(new java.awt.Dimension(56, 56));
+        btnQuantidadeDezenasSorteadas.addActionListener(this::btnQuantidadeDezenasSorteadasActionPerformed);
+
+        javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
+        jPanel4.setLayout(jPanel4Layout);
+        jPanel4Layout.setHorizontalGroup(
+            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel4Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(btnQuantidadeDezenasSorteadas, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        jPanel4Layout.setVerticalGroup(
+            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel4Layout.createSequentialGroup()
+                .addComponent(btnQuantidadeDezenasSorteadas, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 285, Short.MAX_VALUE))
+        );
+
+        jPanel5.setBorder(javax.swing.BorderFactory.createTitledBorder("Últimas dezenas Sorteadas"));
+
+        btnDezenaSorteada2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagens/question.png"))); // NOI18N
+        btnDezenaSorteada2.setMaximumSize(new java.awt.Dimension(56, 56));
+        btnDezenaSorteada2.setMinimumSize(new java.awt.Dimension(56, 56));
+        btnDezenaSorteada2.addActionListener(this::btnDezenaSorteada2ActionPerformed);
+
+        btnDezenaSorteada1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagens/question.png"))); // NOI18N
+        btnDezenaSorteada1.setMaximumSize(new java.awt.Dimension(56, 56));
+        btnDezenaSorteada1.setMinimumSize(new java.awt.Dimension(56, 56));
+        btnDezenaSorteada1.addActionListener(this::btnDezenaSorteada1ActionPerformed);
+
+        btnDezenaSorteada3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagens/question.png"))); // NOI18N
+        btnDezenaSorteada3.setMaximumSize(new java.awt.Dimension(56, 56));
+        btnDezenaSorteada3.setMinimumSize(new java.awt.Dimension(56, 56));
+        btnDezenaSorteada3.addActionListener(this::btnDezenaSorteada3ActionPerformed);
+
+        btnDezenaSorteada4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagens/question.png"))); // NOI18N
+        btnDezenaSorteada4.setMaximumSize(new java.awt.Dimension(56, 56));
+        btnDezenaSorteada4.setMinimumSize(new java.awt.Dimension(56, 56));
+        btnDezenaSorteada4.addActionListener(this::btnDezenaSorteada4ActionPerformed);
+
+        btnDezenaSorteada5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagens/question.png"))); // NOI18N
+        btnDezenaSorteada5.setMaximumSize(new java.awt.Dimension(56, 56));
+        btnDezenaSorteada5.setMinimumSize(new java.awt.Dimension(56, 56));
+        btnDezenaSorteada5.addActionListener(this::btnDezenaSorteada5ActionPerformed);
+
+        btnDezenaSorteada6.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagens/question.png"))); // NOI18N
+        btnDezenaSorteada6.setMaximumSize(new java.awt.Dimension(56, 56));
+        btnDezenaSorteada6.setMinimumSize(new java.awt.Dimension(56, 56));
+        btnDezenaSorteada6.addActionListener(this::btnDezenaSorteada6ActionPerformed);
+
+        btnDezenaSorteada7.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagens/question.png"))); // NOI18N
+        btnDezenaSorteada7.setMaximumSize(new java.awt.Dimension(56, 56));
+        btnDezenaSorteada7.setMinimumSize(new java.awt.Dimension(56, 56));
+        btnDezenaSorteada7.addActionListener(this::btnDezenaSorteada7ActionPerformed);
+
+        btnDezenaSorteada9.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagens/question.png"))); // NOI18N
+        btnDezenaSorteada9.setMaximumSize(new java.awt.Dimension(56, 56));
+        btnDezenaSorteada9.setMinimumSize(new java.awt.Dimension(56, 56));
+        btnDezenaSorteada9.addActionListener(this::btnDezenaSorteada9ActionPerformed);
+
+        btnDezenaSorteada8.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagens/question.png"))); // NOI18N
+        btnDezenaSorteada8.setMaximumSize(new java.awt.Dimension(56, 56));
+        btnDezenaSorteada8.setMinimumSize(new java.awt.Dimension(56, 56));
+        btnDezenaSorteada8.addActionListener(this::btnDezenaSorteada8ActionPerformed);
+
+        btnDezenaSorteada10.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagens/question.png"))); // NOI18N
+        btnDezenaSorteada10.setMaximumSize(new java.awt.Dimension(56, 56));
+        btnDezenaSorteada10.setMinimumSize(new java.awt.Dimension(56, 56));
+        btnDezenaSorteada10.addActionListener(this::btnDezenaSorteada10ActionPerformed);
+
+        javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
+        jPanel5.setLayout(jPanel5Layout);
+        jPanel5Layout.setHorizontalGroup(
+            jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel5Layout.createSequentialGroup()
+                .addGap(8, 8, 8)
+                .addComponent(btnDezenaSorteada1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btnDezenaSorteada2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btnDezenaSorteada3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btnDezenaSorteada4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btnDezenaSorteada5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btnDezenaSorteada6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btnDezenaSorteada7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btnDezenaSorteada8, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btnDezenaSorteada9, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btnDezenaSorteada10, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        jPanel5Layout.setVerticalGroup(
+            jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(btnDezenaSorteada2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+            .addComponent(btnDezenaSorteada1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+            .addComponent(btnDezenaSorteada4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+            .addComponent(btnDezenaSorteada3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+            .addComponent(btnDezenaSorteada6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+            .addComponent(btnDezenaSorteada5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+            .addComponent(btnDezenaSorteada9, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+            .addComponent(btnDezenaSorteada7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+            .addComponent(btnDezenaSorteada8, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+            .addComponent(btnDezenaSorteada10, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -553,8 +699,12 @@ public class JIFCadastroNumeros extends javax.swing.JInternalFrame {
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jPanel5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                 .addContainerGap())
         );
         layout.setVerticalGroup(
@@ -563,9 +713,16 @@ public class JIFCadastroNumeros extends javax.swing.JInternalFrame {
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addGap(17, 17, 17)
+                        .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addContainerGap())
+                .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         pack();
@@ -573,250 +730,425 @@ public class JIFCadastroNumeros extends javax.swing.JInternalFrame {
 
     private void btn_1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_1ActionPerformed
         this.controller.TrocarImagemBotao(btn_1, 1);
+        this.controller.ColocaDezenasSortadas(btnQuantidadeDezenasSorteadas);
+        registrarDezenaSorteada(1);
     }//GEN-LAST:event_btn_1ActionPerformed
 
     private void btn_2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_2ActionPerformed
         this.controller.TrocarImagemBotao(btn_2, 2);
+        this.controller.ColocaDezenasSortadas(btnQuantidadeDezenasSorteadas);
+        registrarDezenaSorteada(2);
     }//GEN-LAST:event_btn_2ActionPerformed
 
     private void btn_3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_3ActionPerformed
         this.controller.TrocarImagemBotao(btn_3, 3);
+        this.controller.ColocaDezenasSortadas(btnQuantidadeDezenasSorteadas);
+        registrarDezenaSorteada(3);
     }//GEN-LAST:event_btn_3ActionPerformed
 
     private void btn_4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_4ActionPerformed
         this.controller.TrocarImagemBotao(btn_4, 4);
+        this.controller.ColocaDezenasSortadas(btnQuantidadeDezenasSorteadas);
+        registrarDezenaSorteada(4);
     }//GEN-LAST:event_btn_4ActionPerformed
 
     private void btn_5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_5ActionPerformed
         this.controller.TrocarImagemBotao(btn_5, 5);
+        this.controller.ColocaDezenasSortadas(btnQuantidadeDezenasSorteadas);
+        registrarDezenaSorteada(5);
     }//GEN-LAST:event_btn_5ActionPerformed
 
     private void btn_6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_6ActionPerformed
-       this.controller.TrocarImagemBotao(btn_6, 6);
+        this.controller.TrocarImagemBotao(btn_6, 6);
+        this.controller.ColocaDezenasSortadas(btnQuantidadeDezenasSorteadas);
+        registrarDezenaSorteada(6);
     }//GEN-LAST:event_btn_6ActionPerformed
 
     private void btn_7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_7ActionPerformed
         this.controller.TrocarImagemBotao(btn_7, 7);
+        this.controller.ColocaDezenasSortadas(btnQuantidadeDezenasSorteadas);
+        registrarDezenaSorteada(7);
     }//GEN-LAST:event_btn_7ActionPerformed
 
     private void btn_8ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_8ActionPerformed
-       this.controller.TrocarImagemBotao(btn_8, 8);
+        this.controller.TrocarImagemBotao(btn_8, 8);
+        this.controller.ColocaDezenasSortadas(btnQuantidadeDezenasSorteadas);
+        registrarDezenaSorteada(8);
     }//GEN-LAST:event_btn_8ActionPerformed
 
     private void btn_9ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_9ActionPerformed
         this.controller.TrocarImagemBotao(btn_9, 9);
+        this.controller.ColocaDezenasSortadas(btnQuantidadeDezenasSorteadas);
+        registrarDezenaSorteada(9);
     }//GEN-LAST:event_btn_9ActionPerformed
 
     private void btn_10ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_10ActionPerformed
-       this.controller.TrocarImagemBotao(btn_10, 10);
+        this.controller.TrocarImagemBotao(btn_10, 10);
+        this.controller.ColocaDezenasSortadas(btnQuantidadeDezenasSorteadas);
+        registrarDezenaSorteada(10);
     }//GEN-LAST:event_btn_10ActionPerformed
 
     private void btn_11ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_11ActionPerformed
         this.controller.TrocarImagemBotao(btn_11, 11);
+        this.controller.ColocaDezenasSortadas(btnQuantidadeDezenasSorteadas);
+        registrarDezenaSorteada(11);
     }//GEN-LAST:event_btn_11ActionPerformed
 
     private void btn_12ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_12ActionPerformed
         this.controller.TrocarImagemBotao(btn_12, 12);
+        this.controller.ColocaDezenasSortadas(btnQuantidadeDezenasSorteadas);
+        registrarDezenaSorteada(12);
     }//GEN-LAST:event_btn_12ActionPerformed
 
     private void btn_13ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_13ActionPerformed
-       this.controller.TrocarImagemBotao(btn_13, 13);
+        this.controller.TrocarImagemBotao(btn_13, 13);
+        this.controller.ColocaDezenasSortadas(btnQuantidadeDezenasSorteadas);
+        registrarDezenaSorteada(13);
     }//GEN-LAST:event_btn_13ActionPerformed
 
     private void btn_14ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_14ActionPerformed
         this.controller.TrocarImagemBotao(btn_14, 14);
+        this.controller.ColocaDezenasSortadas(btnQuantidadeDezenasSorteadas);
+        registrarDezenaSorteada(14);
     }//GEN-LAST:event_btn_14ActionPerformed
 
     private void btn_15ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_15ActionPerformed
-       this.controller.TrocarImagemBotao(btn_15, 15);
+        this.controller.TrocarImagemBotao(btn_15, 15);
+        this.controller.ColocaDezenasSortadas(btnQuantidadeDezenasSorteadas);
+        registrarDezenaSorteada(15);
     }//GEN-LAST:event_btn_15ActionPerformed
 
     private void btn_16ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_16ActionPerformed
-       this.controller.TrocarImagemBotao(btn_16, 16);
+        this.controller.TrocarImagemBotao(btn_16, 16);
+        this.controller.ColocaDezenasSortadas(btnQuantidadeDezenasSorteadas);
+        registrarDezenaSorteada(16);
     }//GEN-LAST:event_btn_16ActionPerformed
 
     private void btn_17ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_17ActionPerformed
-       this.controller.TrocarImagemBotao(btn_17, 17);
+        this.controller.TrocarImagemBotao(btn_17, 17);
+        this.controller.ColocaDezenasSortadas(btnQuantidadeDezenasSorteadas);
+        registrarDezenaSorteada(17);
     }//GEN-LAST:event_btn_17ActionPerformed
 
     private void btn_18ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_18ActionPerformed
         this.controller.TrocarImagemBotao(btn_18, 18);
+        this.controller.ColocaDezenasSortadas(btnQuantidadeDezenasSorteadas);
+        registrarDezenaSorteada(18);
     }//GEN-LAST:event_btn_18ActionPerformed
 
     private void btn_19ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_19ActionPerformed
         this.controller.TrocarImagemBotao(btn_19, 19);
+        this.controller.ColocaDezenasSortadas(btnQuantidadeDezenasSorteadas);
+        registrarDezenaSorteada(19);
     }//GEN-LAST:event_btn_19ActionPerformed
 
     private void btn_20ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_20ActionPerformed
-       this.controller.TrocarImagemBotao(btn_20, 20);
+        this.controller.TrocarImagemBotao(btn_20, 20);
+        this.controller.ColocaDezenasSortadas(btnQuantidadeDezenasSorteadas);
+        registrarDezenaSorteada(20);
     }//GEN-LAST:event_btn_20ActionPerformed
 
     private void btn_21ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_21ActionPerformed
         this.controller.TrocarImagemBotao(btn_21, 21);
+        this.controller.ColocaDezenasSortadas(btnQuantidadeDezenasSorteadas);
+        registrarDezenaSorteada(21);
     }//GEN-LAST:event_btn_21ActionPerformed
 
     private void btn_22ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_22ActionPerformed
-       this.controller.TrocarImagemBotao(btn_22, 22);
+        this.controller.TrocarImagemBotao(btn_22, 22);
+        this.controller.ColocaDezenasSortadas(btnQuantidadeDezenasSorteadas);
+        registrarDezenaSorteada(22);
     }//GEN-LAST:event_btn_22ActionPerformed
 
     private void btn_23ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_23ActionPerformed
         this.controller.TrocarImagemBotao(btn_23, 23);
+        this.controller.ColocaDezenasSortadas(btnQuantidadeDezenasSorteadas);
+        registrarDezenaSorteada(23);
     }//GEN-LAST:event_btn_23ActionPerformed
 
     private void btn_24ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_24ActionPerformed
         this.controller.TrocarImagemBotao(btn_24, 24);
+        this.controller.ColocaDezenasSortadas(btnQuantidadeDezenasSorteadas);
+        registrarDezenaSorteada(24);
     }//GEN-LAST:event_btn_24ActionPerformed
 
     private void btn_25ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_25ActionPerformed
         this.controller.TrocarImagemBotao(btn_25, 25);
+        this.controller.ColocaDezenasSortadas(btnQuantidadeDezenasSorteadas);
+        registrarDezenaSorteada(25);
     }//GEN-LAST:event_btn_25ActionPerformed
 
     private void btn_26ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_26ActionPerformed
         this.controller.TrocarImagemBotao(btn_26, 26);
+        this.controller.ColocaDezenasSortadas(btnQuantidadeDezenasSorteadas);
+        registrarDezenaSorteada(26);
     }//GEN-LAST:event_btn_26ActionPerformed
 
     private void btn_27ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_27ActionPerformed
         this.controller.TrocarImagemBotao(btn_27, 27);
+        this.controller.ColocaDezenasSortadas(btnQuantidadeDezenasSorteadas);
+        registrarDezenaSorteada(27);
     }//GEN-LAST:event_btn_27ActionPerformed
 
     private void btn_28ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_28ActionPerformed
-       this.controller.TrocarImagemBotao(btn_28, 28);
+        this.controller.TrocarImagemBotao(btn_28, 28);
+        this.controller.ColocaDezenasSortadas(btnQuantidadeDezenasSorteadas);
+        registrarDezenaSorteada(28);
     }//GEN-LAST:event_btn_28ActionPerformed
 
     private void btn_29ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_29ActionPerformed
         this.controller.TrocarImagemBotao(btn_29, 29);
+        this.controller.ColocaDezenasSortadas(btnQuantidadeDezenasSorteadas);
+        registrarDezenaSorteada(29);
     }//GEN-LAST:event_btn_29ActionPerformed
 
     private void btn_30ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_30ActionPerformed
         this.controller.TrocarImagemBotao(btn_30, 30);
+        this.controller.ColocaDezenasSortadas(btnQuantidadeDezenasSorteadas);
+        registrarDezenaSorteada(30);
     }//GEN-LAST:event_btn_30ActionPerformed
 
     private void btn_31ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_31ActionPerformed
         this.controller.TrocarImagemBotao(btn_31, 31);
+        this.controller.ColocaDezenasSortadas(btnQuantidadeDezenasSorteadas);
+        registrarDezenaSorteada(31);
     }//GEN-LAST:event_btn_31ActionPerformed
 
     private void btn_32ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_32ActionPerformed
         this.controller.TrocarImagemBotao(btn_32, 32);
+        this.controller.ColocaDezenasSortadas(btnQuantidadeDezenasSorteadas);
+        registrarDezenaSorteada(32);
     }//GEN-LAST:event_btn_32ActionPerformed
 
     private void btn_33ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_33ActionPerformed
         this.controller.TrocarImagemBotao(btn_33, 33);
+        this.controller.ColocaDezenasSortadas(btnQuantidadeDezenasSorteadas);
+        registrarDezenaSorteada(33);
     }//GEN-LAST:event_btn_33ActionPerformed
 
     private void btn_34ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_34ActionPerformed
         this.controller.TrocarImagemBotao(btn_34, 34);
+        this.controller.ColocaDezenasSortadas(btnQuantidadeDezenasSorteadas);
+        registrarDezenaSorteada(34);
     }//GEN-LAST:event_btn_34ActionPerformed
 
     private void btn_35ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_35ActionPerformed
         this.controller.TrocarImagemBotao(btn_35, 35);
+        this.controller.ColocaDezenasSortadas(btnQuantidadeDezenasSorteadas);
+        registrarDezenaSorteada(35);
     }//GEN-LAST:event_btn_35ActionPerformed
 
     private void btn_36ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_36ActionPerformed
         this.controller.TrocarImagemBotao(btn_36, 36);
+        this.controller.ColocaDezenasSortadas(btnQuantidadeDezenasSorteadas);
+        registrarDezenaSorteada(36);
     }//GEN-LAST:event_btn_36ActionPerformed
 
     private void btn_37ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_37ActionPerformed
         this.controller.TrocarImagemBotao(btn_37, 37);
+        this.controller.ColocaDezenasSortadas(btnQuantidadeDezenasSorteadas);
+        registrarDezenaSorteada(37);
     }//GEN-LAST:event_btn_37ActionPerformed
 
     private void btn_38ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_38ActionPerformed
         this.controller.TrocarImagemBotao(btn_38, 38);
+        this.controller.ColocaDezenasSortadas(btnQuantidadeDezenasSorteadas);
+        registrarDezenaSorteada(38);
     }//GEN-LAST:event_btn_38ActionPerformed
 
     private void btn_39ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_39ActionPerformed
         this.controller.TrocarImagemBotao(btn_39, 39);
+        this.controller.ColocaDezenasSortadas(btnQuantidadeDezenasSorteadas);
+        registrarDezenaSorteada(39);
     }//GEN-LAST:event_btn_39ActionPerformed
 
     private void btn_40ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_40ActionPerformed
         this.controller.TrocarImagemBotao(btn_40, 40);
+        this.controller.ColocaDezenasSortadas(btnQuantidadeDezenasSorteadas);
+        registrarDezenaSorteada(40);
     }//GEN-LAST:event_btn_40ActionPerformed
 
     private void btn_41ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_41ActionPerformed
         this.controller.TrocarImagemBotao(btn_41, 41);
+        this.controller.ColocaDezenasSortadas(btnQuantidadeDezenasSorteadas);
+        registrarDezenaSorteada(41);
     }//GEN-LAST:event_btn_41ActionPerformed
 
     private void btn_42ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_42ActionPerformed
         this.controller.TrocarImagemBotao(btn_42, 42);
+        this.controller.ColocaDezenasSortadas(btnQuantidadeDezenasSorteadas);
+        registrarDezenaSorteada(42);
     }//GEN-LAST:event_btn_42ActionPerformed
 
     private void btn_43ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_43ActionPerformed
         this.controller.TrocarImagemBotao(btn_43, 43);
+        this.controller.ColocaDezenasSortadas(btnQuantidadeDezenasSorteadas);
+        registrarDezenaSorteada(43);
     }//GEN-LAST:event_btn_43ActionPerformed
 
     private void btn_44ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_44ActionPerformed
         this.controller.TrocarImagemBotao(btn_44, 44);
+        this.controller.ColocaDezenasSortadas(btnQuantidadeDezenasSorteadas);
+        registrarDezenaSorteada(44);
     }//GEN-LAST:event_btn_44ActionPerformed
 
     private void btn_45ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_45ActionPerformed
         this.controller.TrocarImagemBotao(btn_45, 45);
+        this.controller.ColocaDezenasSortadas(btnQuantidadeDezenasSorteadas);
+        registrarDezenaSorteada(45);
     }//GEN-LAST:event_btn_45ActionPerformed
 
     private void btn_46ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_46ActionPerformed
         this.controller.TrocarImagemBotao(btn_46, 46);
+        this.controller.ColocaDezenasSortadas(btnQuantidadeDezenasSorteadas);
+        registrarDezenaSorteada(46);
     }//GEN-LAST:event_btn_46ActionPerformed
 
     private void btn_47ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_47ActionPerformed
-       this.controller.TrocarImagemBotao(btn_47, 47);
+        this.controller.TrocarImagemBotao(btn_47, 47);
+        this.controller.ColocaDezenasSortadas(btnQuantidadeDezenasSorteadas);
+        registrarDezenaSorteada(47);
     }//GEN-LAST:event_btn_47ActionPerformed
 
     private void btn_48ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_48ActionPerformed
         this.controller.TrocarImagemBotao(btn_48, 48);
+        this.controller.ColocaDezenasSortadas(btnQuantidadeDezenasSorteadas);
+        registrarDezenaSorteada(48);
     }//GEN-LAST:event_btn_48ActionPerformed
 
     private void btn_49ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_49ActionPerformed
         this.controller.TrocarImagemBotao(btn_49, 49);
+        this.controller.ColocaDezenasSortadas(btnQuantidadeDezenasSorteadas);
+        registrarDezenaSorteada(49);
     }//GEN-LAST:event_btn_49ActionPerformed
 
     private void btn_50ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_50ActionPerformed
         this.controller.TrocarImagemBotao(btn_50, 50);
+        this.controller.ColocaDezenasSortadas(btnQuantidadeDezenasSorteadas);
+        registrarDezenaSorteada(50);
     }//GEN-LAST:event_btn_50ActionPerformed
 
     private void btn_51ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_51ActionPerformed
         this.controller.TrocarImagemBotao(btn_51, 51);
+        this.controller.ColocaDezenasSortadas(btnQuantidadeDezenasSorteadas);
+        registrarDezenaSorteada(51);
     }//GEN-LAST:event_btn_51ActionPerformed
 
     private void btn_52ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_52ActionPerformed
         this.controller.TrocarImagemBotao(btn_52, 52);
+        this.controller.ColocaDezenasSortadas(btnQuantidadeDezenasSorteadas);
+        registrarDezenaSorteada(52);
     }//GEN-LAST:event_btn_52ActionPerformed
 
     private void btn_53ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_53ActionPerformed
         this.controller.TrocarImagemBotao(btn_53, 53);
+        this.controller.ColocaDezenasSortadas(btnQuantidadeDezenasSorteadas);
+        registrarDezenaSorteada(53);
     }//GEN-LAST:event_btn_53ActionPerformed
 
     private void btn_54ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_54ActionPerformed
         this.controller.TrocarImagemBotao(btn_54, 54);
+        this.controller.ColocaDezenasSortadas(btnQuantidadeDezenasSorteadas);
+        registrarDezenaSorteada(54);
     }//GEN-LAST:event_btn_54ActionPerformed
 
     private void btn_55ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_55ActionPerformed
         this.controller.TrocarImagemBotao(btn_55, 55);
+        this.controller.ColocaDezenasSortadas(btnQuantidadeDezenasSorteadas);
+        registrarDezenaSorteada(55);
     }//GEN-LAST:event_btn_55ActionPerformed
 
     private void btn_56ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_56ActionPerformed
         this.controller.TrocarImagemBotao(btn_56, 56);
+        this.controller.ColocaDezenasSortadas(btnQuantidadeDezenasSorteadas);
+        registrarDezenaSorteada(56);
     }//GEN-LAST:event_btn_56ActionPerformed
 
     private void btn_57ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_57ActionPerformed
         this.controller.TrocarImagemBotao(btn_57, 57);
+        this.controller.ColocaDezenasSortadas(btnQuantidadeDezenasSorteadas);
+        registrarDezenaSorteada(57);
     }//GEN-LAST:event_btn_57ActionPerformed
 
     private void btn_58ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_58ActionPerformed
         this.controller.TrocarImagemBotao(btn_58, 58);
+        this.controller.ColocaDezenasSortadas(btnQuantidadeDezenasSorteadas);
+        registrarDezenaSorteada(58);
     }//GEN-LAST:event_btn_58ActionPerformed
 
     private void btn_59ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_59ActionPerformed
         this.controller.TrocarImagemBotao(btn_59, 59);
+        this.controller.ColocaDezenasSortadas(btnQuantidadeDezenasSorteadas);
+        registrarDezenaSorteada(59);
     }//GEN-LAST:event_btn_59ActionPerformed
 
     private void btn_60ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_60ActionPerformed
         this.controller.TrocarImagemBotao(btn_60, 60);
+        this.controller.ColocaDezenasSortadas(btnQuantidadeDezenasSorteadas);
+        registrarDezenaSorteada(60);
     }//GEN-LAST:event_btn_60ActionPerformed
 
     private void btnSalvarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalvarActionPerformed
-       this.controller.cadastrar(this);
+        this.controller.cadastrar(this);
     }//GEN-LAST:event_btnSalvarActionPerformed
+
+    private void btnQuantidadeDezenasSorteadasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnQuantidadeDezenasSorteadasActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnQuantidadeDezenasSorteadasActionPerformed
+
+    private void btnDezenaSorteada2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDezenaSorteada2ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnDezenaSorteada2ActionPerformed
+
+    private void btnDezenaSorteada1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDezenaSorteada1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnDezenaSorteada1ActionPerformed
+
+    private void btnDezenaSorteada3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDezenaSorteada3ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnDezenaSorteada3ActionPerformed
+
+    private void btnDezenaSorteada4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDezenaSorteada4ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnDezenaSorteada4ActionPerformed
+
+    private void btnDezenaSorteada5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDezenaSorteada5ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnDezenaSorteada5ActionPerformed
+
+    private void btnDezenaSorteada6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDezenaSorteada6ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnDezenaSorteada6ActionPerformed
+
+    private void btnDezenaSorteada7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDezenaSorteada7ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnDezenaSorteada7ActionPerformed
+
+    private void btnDezenaSorteada9ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDezenaSorteada9ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnDezenaSorteada9ActionPerformed
+
+    private void btnDezenaSorteada8ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDezenaSorteada8ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnDezenaSorteada8ActionPerformed
+
+    private void btnDezenaSorteada10ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDezenaSorteada10ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnDezenaSorteada10ActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    public javax.swing.JButton btnDezenaSorteada1;
+    public javax.swing.JButton btnDezenaSorteada10;
+    public javax.swing.JButton btnDezenaSorteada2;
+    public javax.swing.JButton btnDezenaSorteada3;
+    public javax.swing.JButton btnDezenaSorteada4;
+    public javax.swing.JButton btnDezenaSorteada5;
+    public javax.swing.JButton btnDezenaSorteada6;
+    public javax.swing.JButton btnDezenaSorteada7;
+    public javax.swing.JButton btnDezenaSorteada8;
+    public javax.swing.JButton btnDezenaSorteada9;
+    public javax.swing.JButton btnQuantidadeDezenasSorteadas;
     public static javax.swing.JButton btnSalvar;
     public javax.swing.JButton btn_1;
     public javax.swing.JButton btn_10;
@@ -881,9 +1213,51 @@ public class JIFCadastroNumeros extends javax.swing.JInternalFrame {
     public javax.swing.JComboBox<String> cbxNumeroSorteio;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
+    private javax.swing.JPanel jPanel4;
+    private javax.swing.JPanel jPanel5;
+    public javax.swing.JFormattedTextField tbxDataSorteio;
     public javax.swing.JFormattedTextField tbxEdicao;
     // End of variables declaration//GEN-END:variables
+  /**
+     * Função responsável por registrar o número sorteado
+     *
+     * @param numero
+     */
+    private void registrarDezenaSorteada(int numero) {
+        javax.swing.JButton[] botoesDezenas = {
+            btnDezenaSorteada1, btnDezenaSorteada2, btnDezenaSorteada3,
+            btnDezenaSorteada4, btnDezenaSorteada5, btnDezenaSorteada6,
+            btnDezenaSorteada7, btnDezenaSorteada8, btnDezenaSorteada9,
+            btnDezenaSorteada10
+        };
+
+        this.controller.ultimosNumeros.addLast(numero);
+
+        if (this.controller.ultimosNumeros.size() > 10) {
+            this.controller.ultimosNumeros.removeFirst();
+        }
+
+        for (int i = 0; i < botoesDezenas.length; i++) {
+            if (i < this.controller.ultimosNumeros.size()) {
+                int numAtual = this.controller.ultimosNumeros.get(i);
+
+                botoesDezenas[i].setText(String.format("%02d", numAtual));
+
+                java.net.URL imgUrl = getClass().getResource("/imagens/numeros_sorteio/azul/" + numAtual + ".png");
+                if (imgUrl != null) {
+                    botoesDezenas[i].setIcon(new javax.swing.ImageIcon(imgUrl));
+                    botoesDezenas[i].setText("");
+                    botoesDezenas[i].setVisible(true);
+                }
+            } else {
+                botoesDezenas[i].setText("");
+                botoesDezenas[i].setIcon(null);
+                botoesDezenas[i].setVisible(false);
+            }
+        }
+    }
 }
